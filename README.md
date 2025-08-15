@@ -1,6 +1,6 @@
 # Formula 1 Circuits SQL Project
 
-## 📌 Overview
+## Overview
 This project demonstrates how to **create, load, and query** a Formula 1 circuits dataset using **MySQL**.  
 It involves:
 - Creating a structured database and table.
@@ -13,16 +13,17 @@ Dataset contains details of **77 Formula 1 circuits worldwide**, including:
 - Latitude, longitude, and altitude
 - Wikipedia URL
 
+Dataset can be downloaded from Kaggle: - https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 - **MySQL Server 8.0**
 - **MySQL Workbench**
 - CSV Data File (`circuits.csv`)
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 ```
 F1-Performance Analysis/
 │── circuits.csv              # Dataset (CSV format)
@@ -32,7 +33,7 @@ F1-Performance Analysis/
 
 ---
 
-## 📄 Dataset Columns
+## Dataset Columns
 | Column       | Type          | Description                          |
 |--------------|--------------|--------------------------------------|
 | circuit_id   | INT           | Unique ID for each circuit           |
@@ -47,62 +48,7 @@ F1-Performance Analysis/
 
 ---
 
-## ⚙️ SQL Script
-
-```sql
--- Drop and recreate the database
-DROP DATABASE f1_data;
-CREATE DATABASE f1_data;
-USE f1_data;
-
--- Create the circuits table
-CREATE TABLE circuits (
-    circuit_id   SERIAL PRIMARY KEY,
-    circuit_ref  VARCHAR(50) NOT NULL UNIQUE,
-    name         VARCHAR(100) NOT NULL,
-    location     VARCHAR(100),
-    country      VARCHAR(50),
-    lat          DECIMAL(9,6),
-    lng          DECIMAL(9,6),
-    alt          INT,
-    url          TEXT
-);
-
--- Load the dataset into the table
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/F1-Performance Analysis/circuits.csv'
-INTO TABLE circuits
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS;
-
--- Count circuits in each country
-SELECT country, COUNT(*) AS total_circuits
-FROM circuits
-GROUP BY country
-ORDER BY total_circuits DESC;
-
--- Top 5 highest-altitude circuits
-SELECT name, country, alt
-FROM circuits
-ORDER BY alt DESC
-LIMIT 5;
-
--- Search circuits in Italy
-SELECT * FROM circuits
-WHERE country = 'Italy';
-```
-
----
-
-## 📊 Example Insights
-- **Most circuits** are located in the **USA** and **Italy**.
-- **Highest circuit** is located in Mexico at over 2200 meters altitude.
-- **Italy** has multiple historic F1 tracks.
-
----
-
-## 🚀 How to Run
+## How to Run
 1. Move `circuits.csv` into your MySQL `secure_file_priv` folder.
    ```sql
    SHOW VARIABLES LIKE 'secure_file_priv';
@@ -118,6 +64,6 @@ WHERE country = 'Italy';
 
 ---
 
-## 📝 Author
-**Vivek T**  
-Passionate about Data Engineering & SQL-based analytics.
+## Author
+**Vivek Vadhiraj**  
+
